@@ -1,5 +1,14 @@
 # Registro de decisiones
 
+## 2026-12-09 — Migración de la web y el portfolio a Vercel
+
+- Netlify bloqueó los deploys por créditos agotados (`Account credit usage exceeded`).
+- La web del juego se desplegó en `https://deckbound-game.vercel.app`.
+- El portfolio se desplegó en `https://escalantefacundo-portfolio.vercel.app` con `NITRO_PRESET=vercel`.
+- La API actualizó `CORS_ORIGIN` para aceptar los orígenes de Vercel y mantener los de Netlify durante la transición.
+- Se eliminaron `netlify.toml` y el workflow de deploy a Netlify. El deploy queda manual con `vercel --prod` hasta conectar Git o configurar un token de CI.
+- El portfolio se construye con preset `vercel`; el juego sigue siendo un sitio estático de Vite.
+
 ## 2026-12-09 — Mapa ramificado y eventos
 
 - El motor `v0.5.0` reemplaza el acto lineal por un grafo de 9 filas: Lobby, 7 filas de 2-3 salas y The House.

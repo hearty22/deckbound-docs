@@ -5,7 +5,7 @@
 | Repo | Responsabilidad | Deploy |
 |---|---|---|
 | `deckbound-engine` | Motor determinístico, cartas, póker, combate, contenido, tests. | GitHub tags + `dist` commiteado |
-| `deckbound` | Vite + React + TypeScript + Tailwind. UI y cliente API. | Netlify static |
+| `deckbound` | Vite + React + TypeScript + Tailwind. UI y cliente API. | Vercel static |
 | `deckbound-api` | Fastify + Drizzle + Neon. Sesión, runs, replay, leaderboard. | Vercel serverless |
 
 No hay monorepo. Cada repo tiene su package.json, CI y deploy.
@@ -87,11 +87,11 @@ La API reproduce la secuencia con el mismo motor y compara el puntaje. Si no coi
 
 ## Producción
 
-- Web: `https://deckbound-game.netlify.app`, deploy automático desde GitHub Actions.
+- Web: `https://deckbound-game.vercel.app`, deploy con Vercel CLI.
 - Motor: `v0.5.2`; web y API pineadas a esa versión.
 - API: `https://deckbound-api.vercel.app`, Fastify en una función de Vercel.
 - Base: Neon Postgres, migraciones de Drizzle.
-- CORS: solo el origen de Netlify.
+- CORS: orígenes de Vercel y localhost.
 - Vercel Authentication desactivada para que la API sea pública.
 - El deploy de la API es manual por ahora; la conexión Git de Vercel falló.
 

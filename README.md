@@ -6,7 +6,7 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 Fase 5 completa. Motor `v0.5.2` con mapa ramificado, eventos y replay determinístico. La API está en producción con Neon y el leaderboard funciona en la demo.
 
-**Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
+**Demo:** [deckbound-game.vercel.app](https://deckbound-game.vercel.app)
 
 **API:** [deckbound-api.vercel.app](https://deckbound-api.vercel.app)
 
@@ -44,7 +44,7 @@ Fase 5 completa. Motor `v0.5.2` con mapa ramificado, eventos y replay determiní
 - Motor: TypeScript puro, tsup, Vitest.
 - Web: Vite, React, Tailwind.
 - API: Fastify, Drizzle, Neon Postgres.
-- Deploy: Netlify para la web, Vercel para la API.
+- Deploy: Vercel para la web y la API.
 - Futuro: Docker, Tauri, Capacitor.
 
 ## Cómo se comparte el motor
