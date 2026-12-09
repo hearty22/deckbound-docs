@@ -43,16 +43,30 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 ## Enemigos
 
 - HP, ataque y palo débil.
-- Comunes: 5 en el MVP.
-- Jefe: 1 en el MVP.
+- Los enemigos se agrupan por rango y se eligen al azar con el seed.
+- Rango 1 (pisos 1-2): The Intern, Legacy Monolith, Coffee Run.
+- Rango 2 (pisos 3-5): Traffic Spike, Merge Conflict, Blackout.
+- Rango 3 (pisos 6-7): The Auditor, Overtime, The Consultant.
+- Élite (pisos 2-7): The Auditor, Blackout, The Consultant.
+- Jefe: The House.
 - Cada enemigo debe tener una intención legible y una debilidad clara.
 
-## Salas
+## Salas y mapa
 
-- 8 salas por acto.
+- 9 pisos por acto: Lobby, 7 pisos de 2-3 salas y The House.
+- La run visita 8-9 salas; el jugador elige la ruta.
 - Tipos: combate, élite, tienda, evento, descanso, jefe.
-- Dos caminos posibles después de cada combate.
+- Los pisos 1-2 no tienen élite, tienda ni descanso.
+- El mapa se genera con el seed y se reproduce en el servidor.
 - Reglas posibles: solo pares, corazones comodín, el dealer roba una carta, tréboles valen doble.
+
+## Eventos
+
+- 6-8 eventos con 2-3 opciones.
+- Los efectos pueden dar fichas, curar cartas, agregar o quitar cartas, o dar una reliquia.
+- Las opciones pagas requieren fichas.
+- El efecto se recalcula con el seed; el log solo guarda la opción elegida.
+- Los eventos no inician combate en esta versión.
 
 ## Reliquias
 

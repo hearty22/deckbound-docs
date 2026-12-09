@@ -1,6 +1,6 @@
 # Deckbound — Documento de proyecto
 
-**Estado:** pre-desarrollo, diseño cerrado para MVP.
+**Estado:** MVP jugable en producción. Motor `v0.5.1` con mapa ramificado y eventos.
 **Última actualización:** 2026-12-09.
 **Dueño:** Facundo Escalante.
 
@@ -46,8 +46,10 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 ## 6. Alcance del MVP
 
 - 1 acto.
-- 8 salas con dos caminos posibles.
-- 5 enemigos comunes y 1 jefe.
+- 9 pisos con 2-3 salas por piso y rutas que convergen en el jefe.
+- 8-9 salas visitadas por run.
+- Enemigos por rango (1, 2, 3, élite) y 1 jefe.
+- 8 eventos con 2-3 opciones.
 - 15 reliquias.
 - 10 cartas especiales además del mazo estándar.
 - 1 mazo inicial.
@@ -92,10 +94,11 @@ Los números son un punto de partida y se ajustan con playtesting.
 
 ### 7.5 Mapa y salas
 
-- 8 salas por acto.
+- 9 pisos por acto: Lobby, 7 pisos de 2-3 salas y The House.
 - Tipos: combate, élite, tienda, evento, descanso, jefe.
 - Cada sala puede tener una regla: solo pares, corazones comodín, el dealer roba una carta, tréboles valen doble.
-- Dos caminos posibles después de cada combate.
+- La ruta se elige en cada piso; todas las rutas convergen en el jefe.
+- El mapa se genera con el seed y se reproduce en el servidor.
 
 ### 7.6 Reliquias
 

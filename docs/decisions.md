@@ -1,5 +1,17 @@
 # Registro de decisiones
 
+## 2026-12-09 — Mapa ramificado y eventos
+
+- El motor `v0.5.0` reemplaza el acto lineal por un grafo de 9 filas: Lobby, 7 filas de 2-3 salas y The House.
+- La run visita 8-9 salas y el jugador elige la ruta. `RunState` agrega `pendingChoice`, `visitedRoomIds`, `clearedRoomIds` y `currentEvent`.
+- `createActMap(seed)` genera layout, tipos, enemigos por rango y eventos de forma determinística.
+- Los enemigos se agrupan por rango 1, 2, 3, élite y jefe, y se eligen al azar con el seed.
+- Se agregaron Coffee Run, Merge Conflict, Overtime y The Consultant.
+- Se agregaron 8 eventos con 2-3 opciones y efectos sobre fichas, mazo y reliquias.
+- El run log agrega `choose` y `event`. La API reproduce la ruta y las decisiones.
+- `v0.5.1` corrige nombres duplicados de salas y limpia los resultados de eventos. Web y API consumen `v0.5.1`.
+- Las runs de `v0.4.0` dejan de aparecer en el leaderboard actual por versión del motor.
+
 ## 2026-12-09 — Deploy de la API a Vercel + Neon
 
 - La API se desplegó en `https://deckbound-api.vercel.app`.

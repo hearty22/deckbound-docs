@@ -9,6 +9,7 @@
 - [x] Fase 4: tienda, recompensas, descanso, jefe y primera pasada de balance.
 - [x] Fase 5: sesión, runs, replay y leaderboard local.
 - [x] Fase 5b: API en Vercel con Neon y leaderboard de producción.
+- [x] Fase 5c: mapa ramificado de 9 pisos, enemigos por rango y eventos.
 - [ ] Fase 6: CI, ProdReady y staging. Falta el staging en el Celeron y conectar el deploy automático de la API.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
@@ -22,6 +23,7 @@
 | 3 | UI de combate, mapa, tienda y reliquias | Web |
 | 4 | Contenido, jefe y balance | Engine + Web |
 | 5 | Sesión, runs, replay y leaderboard | API |
+| 5c | Mapa ramificado, eventos y enemigos por rango | Engine + Web + API |
 | 6 | Deploy, CI, ProdReady, CodeQL y staging | Todos |
 | 7 | Docker, Tauri y Capacitor | Infra + wrappers |
 
@@ -53,7 +55,7 @@ Ritmo: 5 a 10 horas por semana.
 ## Criterios de éxito
 
 - Motor determinístico con tests de todas las manos.
-- Run completa de 15 a 20 minutos.
+- Run completa de 8-9 salas, con rutas y eventos.
 - Leaderboard que rechaza puntajes inválidos por replay.
 - Deploy en Netlify y Vercel.
 - CI en verde y ProdReady sobre los repos.

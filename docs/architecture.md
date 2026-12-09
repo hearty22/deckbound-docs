@@ -13,7 +13,7 @@ No hay monorepo. Cada repo tiene su package.json, CI y deploy.
 ## Motor compartido
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.4.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.5.1"
 ```
 
 Se pinea por tag. `dist/` se commitea porque pnpm 12 bloquea `prepare` en dependencias git. El CI del motor construye y verifica que `dist` esté actualizado antes de taggear.
@@ -28,31 +28,36 @@ cd ../deckbound && pnpm link --global @hearty22/deckbound-engine
 ## Contrato del motor
 
 ```ts
-createRun({ seed, deckId, engineVersion }): RunState
+createRun({ seed }): RunState
+startRoom(run): RunState
 chooseRoom(run, roomId): RunState
-startCombat(run, enemyId): CombatState
-playHand(combat, cardIds): { combat, events }
-discardCards(combat, cardIds): { combat, events }
-finishCombat(combat): RunState
+playRunHand(run, cardIds): RunState
+discardRunCards(run, cardIds): RunState
+retreatRun(run): RunState
+chooseEventOption(run, optionId): RunState
+advanceRoom(run): RunState
+replayRun(log): RunScore
 ```
 
 TypeScript puro, sin DOM ni APIs de Node. Devuelve eventos para la UI.
 
+El mapa es un grafo de 9 filas. `RunState` guarda `rooms`, `roomIndex`, `pendingChoice`, `visitedRoomIds`, `clearedRoomIds` y `currentEvent`. `createActMap(seed)` genera el layout, los tipos, los enemigos por rango y los eventos.
+
 ## Run log
 
 ```ts
-type RunLog = {
-  seed: string;
-  engineVersion: string;
-  deckId: string;
-  choices: Array<
-    | { type: "room"; roomId: string }
-    | { type: "play"; cardIds: string[] }
-    | { type: "discard"; cardIds: string[] }
-    | { type: "buy"; itemId: string }
-    | { type: "reward"; itemId: string }
-  >;
-};
+type RunAction =
+  | { type: "enter" }
+  | { type: "choose"; roomId: string }
+  | { type: "play"; cardIds: string[] }
+  | { type: "discard"; cardIds: string[] }
+  | { type: "retreat" }
+  | { type: "buy"; itemId: string }
+  | { type: "rest" }
+  | { type: "event"; optionId: string }
+  | { type: "claim"; rewardId: string }
+  | { type: "skip" }
+  | { type: "advance" };
 ```
 
 La API reproduce la secuencia con el mismo motor y compara el puntaje. Si no coincide, 422. Si coincide, guarda la run y el log. Rechaza runs de otra `engineVersion`.
@@ -83,6 +88,7 @@ La API reproduce la secuencia con el mismo motor y compara el puntaje. Si no coi
 ## Producción
 
 - Web: `https://deckbound-game.netlify.app`, deploy automático desde GitHub Actions.
+- Motor: `v0.5.1`; web y API pineadas a esa versión.
 - API: `https://deckbound-api.vercel.app`, Fastify en una función de Vercel.
 - Base: Neon Postgres, migraciones de Drizzle.
 - CORS: solo el origen de Netlify.

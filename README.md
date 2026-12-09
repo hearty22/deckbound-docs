@@ -4,7 +4,7 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 ## Estado
 
-Fase 5 completa. Motor `v0.4.0` con replay determinístico. La API está en producción con Neon y el leaderboard funciona en la demo.
+Fase 5 completa. Motor `v0.5.1` con mapa ramificado, eventos y replay determinístico. La API está en producción con Neon y el leaderboard funciona en la demo.
 
 **Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
 
@@ -35,7 +35,9 @@ Fase 5 completa. Motor `v0.4.0` con replay determinístico. La API está en prod
 
 - **El mazo es la vida.** Los ataques enemigos descartan cartas. Si el mazo se vacía, perdés.
 - **Los palos son debilidades.** Cada enemigo tiene un palo débil.
+- **El mapa se abre.** Cada acto tiene 9 pisos y 2-3 salas por piso; la ruta se elige.
 - **Las salas cambian las reglas.** El dungeon es una serie de mesas con modificadores.
+- **Los eventos pesan.** Algunas salas ofrecen decisiones con efectos permanentes en el mazo o las fichas.
 
 ## Stack
 
@@ -50,7 +52,7 @@ Fase 5 completa. Motor `v0.4.0` con replay determinístico. La API está en prod
 El motor se consume como dependencia de GitHub, pineada por tag:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.1.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.5.1"
 ```
 
 `dist/` se commitea porque pnpm 12 bloquea `prepare` en dependencias git. El CI del motor verifica que `dist` esté actualizado.
