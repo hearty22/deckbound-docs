@@ -10,7 +10,7 @@
 - [x] Fase 5: sesión, runs, replay y leaderboard local.
 - [x] Fase 5b: API en Vercel con Neon y leaderboard de producción.
 - [x] Fase 5c: mapa ramificado de 9 pisos, enemigos por rango y eventos.
-- [ ] Fase 6: CI, ProdReady y staging. Falta el staging en el Celeron y conectar el deploy automático de la API.
+- [ ] Fase 6: CI, ProdReady y staging. Falta el staging en un VPS o servidor dedicado y conectar el deploy automático de la API.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
 ## Fases
