@@ -1,5 +1,13 @@
 # Registro de decisiones
 
+## 2026-12-09 — Motor v0.2.0
+
+- El evaluador de póker acepta de una a cinco cartas. Las manos de escalera, color, full y escalera de color requieren cinco.
+- El combate usa el mazo como vida: cada ataque enemigo remueve cartas del mazo persistente.
+- Se agregaron manos, descartes, retirada y eventos de combate.
+- El run state tiene 8 salas, 5 enemigos comunes, 1 jefe y recompensas en fichas.
+- El motor pasó a 61 tests y la web y la API quedaron pineadas a `v0.2.0`.
+
 ## 2026-12-09 — Proyecto y arquitectura inicial
 
 - **Proyecto:** Deckbound, roguelite de póker.

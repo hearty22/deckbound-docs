@@ -4,7 +4,7 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 ## Estado
 
-Pre-desarrollo. Diseño del MVP cerrado, repositorios en creación.
+Fase 2 completa. Motor `v0.2.0` con combate, mazo como vida y run state. La UI de combate es el próximo paso.
 
 ## Repositorios
 
