@@ -1,5 +1,13 @@
 # Registro de decisiones
 
+## 2026-12-09 — Deploy web en Netlify
+
+- La web se desplegó en `https://deckbound-game.netlify.app`.
+- El sitio `deckbound` estaba tomado; se usó `deckbound-game`.
+- Netlify creó el sitio con SSO activado. Se desactivó con `PATCH /sites/{id}` y `sso_login: false`, `account_sso_login: false`.
+- El deploy continuo corre en GitHub Actions con `NETLIFY_AUTH_TOKEN` y `NETLIFY_SITE_ID`.
+- El workflow `Deploy` construye con pnpm y publica `dist` en producción.
+
 ## 2026-12-09 — UI de combate
 
 - La web usa el motor `v0.2.0` como dependencia de GitHub.

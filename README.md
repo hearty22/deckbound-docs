@@ -6,6 +6,8 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 Fase 3 completa. Motor `v0.2.0` con combate, mazo como vida y run state, más una UI de combate jugable con mapa, selección de cartas y resultados.
 
+**Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
+
 ![Pantalla de combate de Deckbound](https://raw.githubusercontent.com/hearty22/deckbound/main/docs/combat.png)
 
 ## Repositorios

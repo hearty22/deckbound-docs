@@ -8,7 +8,7 @@
 - [x] Fase 3: UI de combate, mapa, selección, proyección y resultados.
 - [ ] Fase 4: contenido, jefe y balance. La tienda y el descanso siguen como placeholders.
 - [ ] Fase 5: sesión, runs, replay y leaderboard.
-- [ ] Fase 6: deploy, CI, ProdReady y staging.
+- [ ] Fase 6: deploy, CI, ProdReady y staging. La web ya está en Netlify; falta la API y el staging en el Celeron.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
 ## Fases
