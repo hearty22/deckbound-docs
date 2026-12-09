@@ -1,5 +1,15 @@
 # Registro de decisiones
 
+## 2026-12-09 — Tienda, recompensas y descanso
+
+- El motor `v0.3.1` agrega tiendas, recompensas post-combate y descanso.
+- La tienda tiene dos cartas, una reliquia y un vendaje, con inventario determinístico por seed y sala.
+- Las cartas compradas o elegidas como recompensa se agregan al mazo con un id único.
+- Ganar un combate normal abre tres cartas de recompensa; el jugador elige una o la saltea.
+- El descanso cura una vez y agrega tres cartas al mazo.
+- `chips` es la moneda actual; `totalChipsEarned` queda para el puntaje.
+- Se ajustó el HP y ataque de los enemigos del acto 1.
+
 ## 2026-12-09 — Deploy web en Netlify
 
 - La web se desplegó en `https://deckbound-game.netlify.app`.

@@ -13,7 +13,7 @@ No hay monorepo. Cada repo tiene su package.json, CI y deploy.
 ## Motor compartido
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.2.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1"
 ```
 
 Se pinea por tag. `dist/` se commitea porque pnpm 12 bloquea `prepare` en dependencias git. El CI del motor construye y verifica que `dist` esté actualizado antes de taggear.
