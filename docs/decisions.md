@@ -1,5 +1,15 @@
 # Registro de decisiones
 
+## 2026-12-09 — Deploy de la API a Vercel + Neon
+
+- La API se desplegó en `https://deckbound-api.vercel.app`.
+- La base está en Neon. Las migraciones se aplicaron con `drizzle-kit migrate`.
+- Variables de producción: `DATABASE_URL`, `JWT_SECRET` y `CORS_ORIGIN`.
+- Se desactivó Vercel Authentication con `vercel project protection disable deckbound-api --sso`.
+- La web usa `VITE_API_URL=https://deckbound-api.vercel.app` desde `.env.production`.
+- El leaderboard de producción se probó con una run real: Facundo, 156 puntos.
+- El deploy de la API es manual. La conexión Git de Vercel falló y queda pendiente.
+
 ## 2026-12-09 — Run log, replay y leaderboard
 
 - El motor `v0.4.0` agrega `RunLog`, `RunAction`, `replayRun`, `scoreRun` y `ENGINE_VERSION`.

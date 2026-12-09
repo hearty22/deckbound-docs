@@ -8,8 +8,8 @@
 - [x] Fase 3: UI de combate, mapa, selección, proyección y resultados.
 - [x] Fase 4: tienda, recompensas, descanso, jefe y primera pasada de balance.
 - [x] Fase 5: sesión, runs, replay y leaderboard local.
-- [ ] Fase 5b: deploy de la API a Vercel con Neon y conexión del leaderboard de producción.
-- [ ] Fase 6: CI, ProdReady y staging. La web ya está en Netlify; falta la API y el staging en el Celeron.
+- [x] Fase 5b: API en Vercel con Neon y leaderboard de producción.
+- [ ] Fase 6: CI, ProdReady y staging. Falta el staging en el Celeron y conectar el deploy automático de la API.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
 ## Fases

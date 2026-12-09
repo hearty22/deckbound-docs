@@ -4,9 +4,11 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 ## Estado
 
-Fase 5 local completa. Motor `v0.4.0` con replay determinístico. La API ya tiene sesión, envío de runs, replay validado y leaderboard. Falta desplegar la API a producción y conectar el leaderboard de la demo.
+Fase 5 completa. Motor `v0.4.0` con replay determinístico. La API está en producción con Neon y el leaderboard funciona en la demo.
 
 **Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
+
+**API:** [deckbound-api.vercel.app](https://deckbound-api.vercel.app)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/hearty22/deckbound/main/docs/combat.png" alt="Combate de Deckbound" width="360" />

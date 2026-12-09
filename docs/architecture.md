@@ -80,6 +80,15 @@ La API reproduce la secuencia con el mismo motor y compara el puntaje. Si no coi
 - `daily_challenges`: date, seed, engine_version.
 - Índices por seed y score.
 
+## Producción
+
+- Web: `https://deckbound-game.netlify.app`, deploy automático desde GitHub Actions.
+- API: `https://deckbound-api.vercel.app`, Fastify en una función de Vercel.
+- Base: Neon Postgres, migraciones de Drizzle.
+- CORS: solo el origen de Netlify.
+- Vercel Authentication desactivada para que la API sea pública.
+- El deploy de la API es manual por ahora; la conexión Git de Vercel falló.
+
 ## Futuro
 
 - Docker: API con Dockerfile, web con nginx, `deckbound-infra` con Compose, Caddy y Cloudflare Tunnel.
