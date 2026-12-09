@@ -145,10 +145,12 @@ Desarrollo local: `pnpm link --global` desde el motor y `pnpm link --global @hea
 ```ts
 createRun({ seed, deckId, engineVersion }): RunState
 chooseRoom(run, roomId): RunState
-startCombat(run, enemyId): CombatState
-playHand(combat, cardIds): { combat, events }
-discardCards(combat, cardIds): { combat, events }
-finishCombat(combat): RunState
+startCombat({ deck, enemy, seed, stake }): CombatState
+hit(combat): CombatState
+stand(combat): CombatState
+double(combat): CombatState
+nextRound(combat): CombatState
+retreatCombat(combat): CombatState
 ```
 
 El motor es TypeScript puro, sin DOM ni APIs de Node. Devuelve eventos para la UI.

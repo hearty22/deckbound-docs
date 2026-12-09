@@ -31,8 +31,11 @@ cd ../deckbound && pnpm link --global @hearty22/deckbound-engine
 createRun({ seed }): RunState
 startRoom(run): RunState
 chooseRoom(run, roomId): RunState
-playRunHand(run, cardIds): RunState
-discardRunCards(run, cardIds): RunState
+hitRun(run): RunState
+standRun(run): RunState
+doubleRun(run): RunState
+mulliganRun(run): RunState
+nextRoundRun(run): RunState
 retreatRun(run): RunState
 chooseEventOption(run, optionId): RunState
 advanceRoom(run): RunState
@@ -49,8 +52,11 @@ El mapa es un grafo de 9 filas. `RunState` guarda `rooms`, `roomIndex`, `pending
 type RunAction =
   | { type: "enter" }
   | { type: "choose"; roomId: string }
-  | { type: "play"; cardIds: string[] }
-  | { type: "discard"; cardIds: string[] }
+  | { type: "hit" }
+  | { type: "stand" }
+  | { type: "double" }
+  | { type: "mulligan" }
+  | { type: "deal" }
   | { type: "retreat" }
   | { type: "buy"; itemId: string }
   | { type: "rest" }
