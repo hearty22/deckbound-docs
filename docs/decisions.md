@@ -9,7 +9,7 @@
 - Se agregaron Coffee Run, Merge Conflict, Overtime y The Consultant.
 - Se agregaron 8 eventos con 2-3 opciones y efectos sobre fichas, mazo y reliquias.
 - El run log agrega `choose` y `event`. La API reproduce la ruta y las decisiones.
-- `v0.5.1` corrige nombres duplicados de salas y limpia los resultados de eventos. Web y API consumen `v0.5.1`.
+- `v0.5.1` corrige nombres duplicados de salas y limpia los resultados de eventos; `v0.5.2` elimina screenshots accidentales del paquete. Web y API consumen `v0.5.2`.
 - Las runs de `v0.4.0` dejan de aparecer en el leaderboard actual por versión del motor.
 
 ## 2026-12-09 — Deploy de la API a Vercel + Neon

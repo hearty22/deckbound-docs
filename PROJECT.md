@@ -1,6 +1,6 @@
 # Deckbound — Documento de proyecto
 
-**Estado:** MVP jugable en producción. Motor `v0.5.1` con mapa ramificado y eventos.
+**Estado:** MVP jugable en producción. Motor `v0.5.2` con mapa ramificado y eventos.
 **Última actualización:** 2026-12-09.
 **Dueño:** Facundo Escalante.
 
