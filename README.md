@@ -4,7 +4,7 @@ Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los e
 
 ## Estado
 
-Fase 4 completa. Motor `v0.3.1` con combate, tienda, recompensas, descanso y una primera pasada de balance. La UI permite jugar una run completa.
+Fase 5 local completa. Motor `v0.4.0` con replay determinístico. La API ya tiene sesión, envío de runs, replay validado y leaderboard. Falta desplegar la API a producción y conectar el leaderboard de la demo.
 
 **Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
 

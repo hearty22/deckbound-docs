@@ -1,5 +1,15 @@
 # Registro de decisiones
 
+## 2026-12-09 — Run log, replay y leaderboard
+
+- El motor `v0.4.0` agrega `RunLog`, `RunAction`, `replayRun`, `scoreRun` y `ENGINE_VERSION`.
+- Cada run se registra como seed más una lista ordenada de acciones.
+- La API reproduce la run con el mismo motor y rechaza runs activas, logs inválidos, versiones distintas y puntajes que no coinciden.
+- El puntaje combina fichas ganadas, cartas restantes, salas y reliquias.
+- La sesión es un nickname sin contraseña que devuelve un JWT de 30 días.
+- El leaderboard muestra el top 20 de la versión actual del motor.
+- La API local usa Postgres en Docker; producción usará Neon y Vercel.
+
 ## 2026-12-09 — Tienda, recompensas y descanso
 
 - El motor `v0.3.1` agrega tiendas, recompensas post-combate y descanso.
