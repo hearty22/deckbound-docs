@@ -1,5 +1,15 @@
 # Registro de decisiones
 
+## 2026-12-09 — Run infinita, jefes de 3 fases y armadura
+
+- La run normal se reemplaza por una run infinita: al ganar un jefe, `act += 1` y se genera un acto nuevo.
+- El mazo inicial pasa de 20 a 24 cartas (rangos 2-7).
+- La armadura es un stack de hasta 5 cartas translúcidas que absorbe descartes enemigos antes del mazo.
+- Los jefes se generan con `createBoss(seed, act)`: 6 arquetipos, 7 modificadores y 3 fases.
+- La UI de combate usa React Three Fiber para una escena 2.5D con jugador y jefe low-poly procedurales; cartas y HUD siguen en 2D.
+- El leaderboard ordena por acto y después por score. Las runs viejas salen por `ENGINE_VERSION`.
+- No se usa WebSocket ni shuffle en tiempo real: la mezcla es visual o por turno/fase para preservar el replay.
+
 ## 2026-12-09 — Migración de la web y el portfolio a Vercel
 
 - Netlify bloqueó los deploys por créditos agotados (`Account credit usage exceeded`).

@@ -10,6 +10,7 @@
 - [x] Fase 5: sesión, runs, replay y leaderboard local.
 - [x] Fase 5b: API en Vercel con Neon y leaderboard de producción.
 - [x] Fase 5c: mapa ramificado de 9 pisos, enemigos por rango y eventos.
+- [x] Fase 5d: run infinita, jefes de 3 fases, armadura, mazo de 24 y escena 3D.
 - [ ] Fase 6: CI, ProdReady y staging. Falta el staging en un VPS o servidor dedicado y conectar el deploy automático de la API.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
@@ -24,6 +25,7 @@
 | 4 | Contenido, jefe y balance | Engine + Web |
 | 5 | Sesión, runs, replay y leaderboard | API |
 | 5c | Mapa ramificado, eventos y enemigos por rango | Engine + Web + API |
+| 5d | Run infinita, jefes de 3 fases, armadura y 3D | Engine + Web + API |
 | 6 | Deploy, CI, ProdReady, CodeQL y staging | Todos |
 | 7 | Docker, Tauri y Capacitor | Infra + wrappers |
 

@@ -13,7 +13,7 @@ No hay monorepo. Cada repo tiene su package.json, CI y deploy.
 ## Motor compartido
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.5.2"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.6.0"
 ```
 
 Se pinea por tag. `dist/` se commitea porque pnpm 12 bloquea `prepare` en dependencias git. El CI del motor construye y verifica que `dist` esté actualizado antes de taggear.
@@ -88,7 +88,7 @@ La API reproduce la secuencia con el mismo motor y compara el puntaje. Si no coi
 ## Producción
 
 - Web: `https://deckbound-game.vercel.app`, deploy con Vercel CLI.
-- Motor: `v0.5.2`; web y API pineadas a esa versión.
+- Motor: `v0.6.0`; web y API pineadas a esa versión.
 - API: `https://deckbound-api.vercel.app`, Fastify en una función de Vercel.
 - Base: Neon Postgres, migraciones de Drizzle.
 - CORS: orígenes de Vercel y localhost.
