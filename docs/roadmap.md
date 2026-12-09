@@ -5,8 +5,8 @@
 - [x] Fase 0: tres repos, CI y contratos.
 - [x] Fase 1: cartas, RNG, evaluador de póker y puntaje.
 - [x] Fase 2: combate, mazo como vida, enemigos y run state.
-- [ ] Fase 3: UI de combate, mapa y tienda.
-- [ ] Fase 4: contenido, jefe y balance.
+- [x] Fase 3: UI de combate, mapa, selección, proyección y resultados.
+- [ ] Fase 4: contenido, jefe y balance. La tienda y el descanso siguen como placeholders.
 - [ ] Fase 5: sesión, runs, replay y leaderboard.
 - [ ] Fase 6: deploy, CI, ProdReady y staging.
 - [ ] Fase 7: Docker, Tauri y Capacitor.

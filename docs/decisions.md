@@ -1,5 +1,14 @@
 # Registro de decisiones
 
+## 2026-12-09 — UI de combate
+
+- La web usa el motor `v0.2.0` como dependencia de GitHub.
+- La pantalla de combate muestra mapa, enemigo, HP, debilidad, manos, descartes, mazo, fichas, mano de cartas, proyección de daño, registro y resultado.
+- El jugador elige entre una y cinco cartas. La proyección usa el mismo evaluador y scorer que el motor.
+- Al terminar un combate, un overlay muestra el resultado antes de volver al mapa.
+- Tienda y descanso quedan como pantallas placeholder hasta la fase 4.
+- Se agregó una captura real del combate en `deckbound/docs/combat.png`.
+
 ## 2026-12-09 — Motor v0.2.0
 
 - El evaluador de póker acepta de una a cinco cartas. Las manos de escalera, color, full y escalera de color requieren cinco.
