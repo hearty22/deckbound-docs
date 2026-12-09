@@ -1,6 +1,6 @@
 # Deckbound
 
-Un roguelite de póker donde tu mazo es tu vida. Jugás manos para atacar, los enemigos descartan cartas de tu mazo cuando fallás y cada sala del dungeon cambia las reglas.
+Un roguelite de blackjack donde tu mazo es tu vida y tu shoe. Pedís, te plantás o doblás contra el dealer, y cuando perdés una ronda el dealer descarta cartas de tu mazo.
 
 ## Estado
 
@@ -19,7 +19,7 @@ Fase 5 completa. Motor `v0.6.0` con run infinita, jefes de 3 fases, armadura, es
 
 | Repo | Qué hace |
 |---|---|
-| [`deckbound-engine`](https://github.com/hearty22/deckbound-engine) | Motor determinístico, cartas, evaluador de póker, combate y contenido. Paquete `@hearty22/deckbound-engine`. |
+| [`deckbound-engine`](https://github.com/hearty22/deckbound-engine) | Motor determinístico, cartas, blackjack, combate y contenido. Paquete `@hearty22/deckbound-engine`. |
 | [`deckbound`](https://github.com/hearty22/deckbound) | Cliente Vite + React + TypeScript + Tailwind. |
 | [`deckbound-api`](https://github.com/hearty22/deckbound-api) | API Fastify + Drizzle + Neon. Sesión, replay y leaderboard. |
 

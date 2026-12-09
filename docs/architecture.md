@@ -4,7 +4,7 @@
 
 | Repo | Responsabilidad | Deploy |
 |---|---|---|
-| `deckbound-engine` | Motor determinístico, cartas, póker, combate, contenido, tests. | GitHub tags + `dist` commiteado |
+| `deckbound-engine` | Motor determinístico, cartas, blackjack, combate, contenido, tests. | GitHub tags + `dist` commiteado |
 | `deckbound` | Vite + React + TypeScript + Tailwind. UI y cliente API. | Vercel static |
 | `deckbound-api` | Fastify + Drizzle + Neon. Sesión, runs, replay, leaderboard. | Vercel serverless |
 

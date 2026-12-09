@@ -1,5 +1,16 @@
 # Registro de decisiones
 
+## 2026-12-09 — Pivote de póker a blackjack (v0.7.0)
+
+- La capa de decisión del combate deja de ser póker y pasa a ser blackjack: el jugador pide, se planta o dobla contra el dealer.
+- El motor reemplaza `poker.ts` y `scoring.ts` por `blackjack.ts` y un scorer de totales; `combat.ts` cambia el loop de manos por rondas.
+- El mazo del jugador es a la vez su vida y su shoe. El dealer juega con un shoe propio para que el mazo siga siendo la barra de vida.
+- Cada ronda se resuelve antes de repartir la siguiente: el dealer revela su carta y el jugador decide cuándo pedir la próxima mano.
+- Acciones nuevas del run log: `hit`, `stand`, `double`, `mulligan` y `deal`.
+- Un 21 natural paga un crítico aleatorio entre 1.5 y 3.0, derivado del seed para no romper el replay.
+- `ENGINE_VERSION` sube a `0.7.0`. El leaderboard filtra por versión: las runs de póker quedan archivadas y solo se rankean las mesas de blackjack.
+- `v0.6.0` queda tageado como respaldo del juego de póker.
+
 ## 2026-12-09 — Run infinita, jefes de 3 fases y armadura
 
 - La run normal se reemplaza por una run infinita: al ganar un jefe, `act += 1` y se genera un acto nuevo.

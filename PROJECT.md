@@ -1,22 +1,22 @@
 # Deckbound — Documento de proyecto
 
-**Estado:** MVP jugable en producción. Motor `v0.5.2` con mapa ramificado y eventos.
+**Estado:** MVP jugable en producción. Motor `v0.7.0` con blackjack por rondas, actos infinitos, jefes de 3 fases y 3D.
 **Última actualización:** 2026-12-09.
 **Dueño:** Facundo Escalante.
 
 ## 1. Objetivo
 
-Construir un roguelite de póker llamado **Deckbound** que sea adictivo de jugar y entretenido de desarrollar. El proyecto también funciona como pieza de portfolio para roles full-stack y DevOps: motor determinístico, cliente web, API con validación de runs, leaderboard y despliegue en producción.
+Construir un roguelite de blackjack llamado **Deckbound** que sea adictivo de jugar y entretenido de desarrollar. El proyecto también funciona como pieza de portfolio para roles full-stack y DevOps: motor determinístico, cliente web, API con validación de runs, leaderboard y despliegue en producción.
 
-La meta no es clonar Balatro. La identidad propia son tres decisiones:
+La meta no es copiar otro roguelite de cartas. La identidad propia son tres decisiones:
 
-1. **El mazo es la vida.** Cuando un enemigo ataca, descartás cartas del mazo. Si el mazo se vacía, perdés. Curarte significa agregar cartas.
+1. **El mazo es la vida y el shoe.** Cada carta que pedís sale del mazo. Cuando el dealer gana una ronda, descarta cartas de ese mismo mazo. Si se vacía, perdés. Curarte significa agregar cartas.
 2. **Los palos son debilidades.** Cada enemigo tiene un palo débil. Las cartas de ese palo hacen daño extra.
-3. **El dungeon son mesas con reglas.** Cada sala cambia una regla del póker o del combate. El jugador adapta el mazo al camino.
+3. **El dungeon son mesas con reglas.** Cada jefe cambia una regla del blackjack o del combate. El jugador adapta el mazo y la apuesta al camino.
 
 ## 2. Pitch
 
-Un roguelite de póker donde construís un mazo que también es tu vida. Jugás manos para atacar, administrás manos y descartes, y elegís un camino por un dungeon de mesas con reglas raras. Cada run dura entre 15 y 20 minutos.
+Un roguelite de blackjack donde construís un mazo que es tu vida y tu shoe. Pedís, te plantás o doblás contra el dealer, administrás rondas y cambios de mano, y elegís un camino por un dungeon de mesas con reglas raras. Cada run dura entre 15 y 20 minutos.
 
 ## 3. Público
 
@@ -26,20 +26,20 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 
 ## 4. Pilares de diseño
 
-- **Decisiones cortas y frecuentes.** Cada mano es una elección con riesgo inmediato.
+- **Decisiones cortas y frecuentes.** Pedir, plantarse o doblar: cada acción tiene riesgo inmediato.
 - **Riesgo acumulado.** Las cartas que ganás son poder y salud. Perder cartas duele.
-- **Lectura del enemigo.** El palo débil y la intención del enemigo se entienden de un vistazo.
+- **Lectura del dealer.** Su carta visible y el palo débil del enemigo se entienden de un vistazo.
 - **Rejugabilidad.** Seeds, salas, reliquias y enemigos distintos por run.
 - **Claridad por encima de espectáculo.** El jugador siempre entiende por qué ganó o perdió.
 
 ## 5. Loop
 
 1. Elegís una sala en el mapa.
-2. Robás cinco cartas.
-3. Jugás una mano de póker para atacar.
-4. El enemigo tiene HP y una debilidad de palo.
-5. Tenés manos y descartes limitados.
-6. Si no lo matás, ataca y descartás cartas de tu mazo.
+2. El dealer reparte dos cartas al jugador y una visible más una oculta para él.
+3. El jugador pide, se planta o dobla.
+4. El dealer revela y pide hasta 17.
+5. Ganar la ronda hace daño; perder hace que el dealer ataque el mazo.
+6. Tenés 6 rondas y 2 cambios de mano por combate.
 7. Ganás fichas, cartas o reliquias.
 8. Avanzás hasta el jefe del acto.
 
@@ -65,29 +65,30 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 
 - Palo: corazones, diamantes, tréboles, picas.
 - Rango: A, 2–10, J, Q, K.
-- Valor de chips: 2–10 su número, J/Q/K 10, A 11.
+- Valor de blackjack: 2–10 su número, J/Q/K 10, A 1 u 11.
 - Modificadores posibles: palo cambiado, valor aumentado, efecto al jugarse.
 - El mazo del jugador persiste durante la run.
 
-### 7.2 Manos de póker
+### 7.2 Rondas de blackjack
 
-High card, par, dos pares, trío, escalera, color, full, póker y escalera de color. La escalera A-2-3-4-5 es válida.
+Cada mano vale su total: las figuras 10 y el as 1 u 11 según no se pase. El dealer se planta en todo 17. Un 21 natural con las dos primeras cartas paga un crítico aleatorio entre 1.5 y 3.0, derivado del seed.
 
 ### 7.3 Puntaje
 
-- Chips base por mano: high card 5, par 10, dos pares 20, trío 30, escalera 30, color 35, full 40, póker 60, escalera de color 100.
-- Chips por carta: 2–10 su número, J/Q/K 10, A 11.
-- Multiplicador base 1.
-- Debilidad de palo: +1 mult por carta del palo débil.
+- Chips: total de la mano + 2 por carta del palo débil + chips de reliquias.
+- Mult: (apuesta + mult de reliquias) × mesa del acto × crítico.
+- Daño = chips × mult.
+- La apuesta base es 1. Doblar la lleva a 2, roba una carta y obliga a plantarse.
 - Reliquias: suman chips, mult o efectos.
-- Daño = (chips de mano + chips de cartas) × mult.
+- Un empate es push: no hay daño ni ataque.
 
 Los números son un punto de partida y se ajustan con playtesting.
 
 ### 7.4 Combate
 
-- 3 manos y 2 descartes por combate.
+- 6 rondas y 2 cambios de mano por combate.
 - El enemigo tiene HP, ataque y palo débil.
+- El dealer juega con su propio shoe; el mazo del jugador es su barra de vida.
 - Si el enemigo no muere al agotar las manos, ataca y descarta cartas del mazo.
 - Si el mazo se vacía, la run termina.
 - Eventos del motor para animar daño, ataque y pérdida de cartas.
@@ -119,7 +120,7 @@ Los números son un punto de partida y se ajustan con playtesting.
 
 | Repo | Responsabilidad | Deploy |
 |---|---|---|
-| `deckbound-engine` | Motor determinístico, cartas, póker, combate, contenido, tests. Paquete `@hearty22/deckbound-engine`. | GitHub tags + `dist` commiteado |
+| `deckbound-engine` | Motor determinístico, cartas, blackjack, combate, contenido, tests. Paquete `@hearty22/deckbound-engine`. | GitHub tags + `dist` commiteado |
 | `deckbound` | Cliente Vite + React + TypeScript + Tailwind. | Netlify static |
 | `deckbound-api` | Fastify + Drizzle + Neon. Sesión, runs, replay, leaderboard. | Vercel serverless |
 

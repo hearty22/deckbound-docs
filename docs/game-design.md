@@ -2,43 +2,46 @@
 
 ## Pitch
 
-Un roguelite de póker donde construís un mazo que también es tu vida. Jugás manos para atacar, administrás manos y descartes, y elegís un camino por un dungeon de mesas con reglas raras. Cada run dura entre 15 y 20 minutos.
+Un roguelite de blackjack donde construís un mazo que es tu vida y tu shoe. Pedís, te plantás o doblás contra el dealer, administrás rondas y cambios de mano, y elegís un camino por un dungeon de mesas con reglas raras. Cada run dura entre 15 y 20 minutos.
 
 ## Pilares
 
-1. **Decisiones cortas y frecuentes.** Cada mano es una elección con riesgo inmediato.
-2. **Riesgo acumulado.** Las cartas que ganás son poder y salud.
-3. **Lectura del enemigo.** Palo débil e intención se entienden de un vistazo.
+1. **Decisiones cortas y frecuentes.** Pedir, plantarse o doblar: cada acción tiene riesgo inmediato.
+2. **Riesgo acumulado.** Cada carta que pedís sale del mazo que también es tu vida.
+3. **Lectura del dealer.** Su carta visible y el palo débil del enemigo se entienden de un vistazo.
 4. **Rejugabilidad.** Seeds, salas, reliquias y enemigos distintos.
-5. **Claridad.** El jugador entiende por qué ganó o perdió.
+5. **Claridad.** El jugador entiende por qué ganó o perdió la ronda.
 
 ## Loop
 
 1. Elegís una sala en el mapa.
-2. Robás cinco cartas.
-3. Jugás una mano de póker para atacar.
-4. El enemigo tiene HP y un palo débil.
-5. Tenés 3 manos y 2 descartes.
-6. Si no lo matás, ataca y descartás cartas del mazo.
+2. El dealer reparte dos cartas al jugador y una visible más una oculta para él.
+3. El jugador pide, se planta o dobla.
+4. El dealer revela y pide hasta 17.
+5. Ganar la ronda hace daño; empatar no hace nada; perder hace que el dealer ataque el mazo.
+6. Tenés 6 rondas y 2 cambios de mano por combate, y el dealer revela antes de repartir la siguiente.
 7. Ganás fichas, cartas o reliquias.
 8. Avanzás hasta el jefe del acto.
 
-## Manos y puntaje
+## Rondas y puntaje
 
-- Manos: high card, par, dos pares, trío, escalera, color, full, póker, escalera de color. La escalera A-2-3-4-5 es válida.
-- Chips base: 5, 10, 20, 30, 30, 35, 40, 60, 100.
-- Chips por carta: 2–10 su número, J/Q/K 10, A 11.
-- Mult base 1.
-- Palo débil: +1 mult por carta del palo débil en la mano que puntúa.
-- Daño = (chips de mano + chips de cartas) × mult.
+- Cada mano vale su total de blackjack: las figuras 10 y el as 1 u 11 según no se pase.
+- El dealer se planta en todo 17.
+- Un 21 natural con las dos primeras cartas paga un crítico aleatorio entre 1.5 y 3.0, derivado del seed.
+- Chips: total de la mano + 2 por carta del palo débil + chips de reliquias.
+- Mult: (apuesta + mult de reliquias) × mesa del acto × crítico.
+- Daño = chips × mult, redondeado.
+- La apuesta base es 1. Doblar la lleva a 2, roba una carta y obliga a plantarse.
+- Un empate es push: no hay daño ni ataque.
 
-## Mazo como vida
+## Mazo como vida y shoe
 
 - El mazo del jugador persiste durante la run.
-- Un ataque enemigo descarta cartas del mazo.
+- Es el shoe del jugador: cada carta que pide sale de ahí.
+- Un ataque del dealer descarta cartas del mazo.
 - Si el mazo se vacía, la run termina.
 - Curarse significa agregar cartas al mazo.
-- Cada carta es poder y salud al mismo tiempo.
+- El dealer juega con su propio shoe, así el mazo del jugador sigue siendo su barra de vida.
 
 ## Enemigos
 
@@ -51,6 +54,13 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 - Jefe: The House.
 - Cada enemigo debe tener una intención legible y una debilidad clara.
 
+## Jefes
+
+- Generados por arquetipo, acto y seed.
+- Tres fases con umbrales en 66% y 33% de HP.
+- Modificadores: armored, enraged, taxing, regenerating, shuffler, suit-shift y greedy.
+- Las fases cambian el ataque, la debilidad o la armadura.
+
 ## Salas y mapa
 
 - 9 pisos por acto: Lobby, 7 pisos de 2-3 salas y The House.
@@ -58,7 +68,6 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 - Tipos: combate, élite, tienda, evento, descanso, jefe.
 - Los pisos 1-2 no tienen élite, tienda ni descanso.
 - El mapa se genera con el seed y se reproduce en el servidor.
-- Reglas posibles: solo pares, corazones comodín, el dealer roba una carta, tréboles valen doble.
 
 ## Eventos
 
@@ -86,5 +95,4 @@ Un roguelite de póker donde construís un mazo que también es tu vida. Jugás 
 - Multijugador.
 - Dinero real o compras.
 - Desafío diario.
-- Tres actos.
 - Arte final de todas las cartas.
