@@ -12,6 +12,7 @@
 - [x] Fase 5c: mapa ramificado de 9 pisos, enemigos por rango y eventos.
 - [x] Fase 5d: run infinita, jefes de 3 fases, armadura, mazo de 24 y escena 3D.
 - [x] Fase 5e: pivote a blackjack por rondas, mazo como shoe y crítico por seed (motor v0.7.0).
+- [x] Fase 5f: mapas aleatorios con niebla, HUD en vivo y 14 eventos balanceados (motor v0.8.0).
 - [ ] Fase 6: CI, ProdReady y staging. Falta el staging en un VPS o servidor dedicado y conectar el deploy automático de la API.
 - [ ] Fase 7: Docker, Tauri y Capacitor.
 
@@ -28,6 +29,7 @@
 | 5c | Mapa ramificado, eventos y enemigos por rango | Engine + Web + API |
 | 5d | Run infinita, jefes de 3 fases, armadura y 3D | Engine + Web + API |
 | 5e | Blackjack por rondas, mazo como shoe y crítico por seed | Engine + Web + API |
+| 5f | Mapas aleatorios, niebla y eventos balanceados | Engine + Web + API |
 | 6 | Deploy, CI, ProdReady, CodeQL y staging | Todos |
 | 7 | Docker, Tauri y Capacitor | Infra + wrappers |
 

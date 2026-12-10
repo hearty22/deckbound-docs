@@ -63,15 +63,16 @@ Un roguelite de blackjack donde construís un mazo que es tu vida y tu shoe. Ped
 
 ## Salas y mapa
 
-- 9 pisos por acto: Lobby, 7 pisos de 2-3 salas y The House.
+- 7-10 capas por acto: Lobby, capas intermedias de 1-3 salas y The House.
 - La run visita 8-9 salas; el jugador elige la ruta.
 - Tipos: combate, élite, tienda, evento, descanso, jefe.
 - Los pisos 1-2 no tienen élite, tienda ni descanso.
-- El mapa se genera con el seed y se reproduce en el servidor.
+- El mapa se genera con el seed y se reproduce en el servidor. Cada acto garantiza al menos una tienda, un descanso y un evento.
+- La niebla muestra solo lo recorrido, la sala actual, las opciones y una capa de siluetas.
 
 ## Eventos
 
-- 6-8 eventos con 2-3 opciones.
+- 14 eventos con 2-3 opciones que intercambian fichas, vida, armadura o reliquias.
 - Los efectos pueden dar fichas, curar cartas, agregar o quitar cartas, o dar una reliquia.
 - Las opciones pagas requieren fichas.
 - El efecto se recalcula con el seed; el log solo guarda la opción elegida.

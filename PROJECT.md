@@ -1,6 +1,6 @@
 # Deckbound — Documento de proyecto
 
-**Estado:** MVP jugable en producción. Motor `v0.7.0` con blackjack por rondas, actos infinitos, jefes de 3 fases y 3D.
+**Estado:** MVP jugable en producción. Motor `v0.8.0` con blackjack por rondas, mapas aleatorios, niebla, actos infinitos, jefes de 3 fases y 3D.
 **Última actualización:** 2026-12-09.
 **Dueño:** Facundo Escalante.
 
@@ -46,10 +46,10 @@ Un roguelite de blackjack donde construís un mazo que es tu vida y tu shoe. Ped
 ## 6. Alcance del MVP
 
 - 1 acto.
-- 9 pisos con 2-3 salas por piso y rutas que convergen en el jefe.
+- 7-10 capas con 1-3 salas por capa y rutas que convergen en el jefe.
 - 8-9 salas visitadas por run.
 - Enemigos por rango (1, 2, 3, élite) y 1 jefe.
-- 8 eventos con 2-3 opciones.
+- 14 eventos con 2-3 opciones balanceadas.
 - 15 reliquias.
 - 10 cartas especiales además del mazo estándar.
 - 1 mazo inicial.
@@ -95,7 +95,7 @@ Los números son un punto de partida y se ajustan con playtesting.
 
 ### 7.5 Mapa y salas
 
-- 9 pisos por acto: Lobby, 7 pisos de 2-3 salas y The House.
+- 7-10 capas por acto: Lobby, capas intermedias de 1-3 salas y The House. Cada acto garantiza tienda, descanso y evento.
 - Tipos: combate, élite, tienda, evento, descanso, jefe.
 - Cada sala puede tener una regla: solo pares, corazones comodín, el dealer roba una carta, tréboles valen doble.
 - La ruta se elige en cada piso; todas las rutas convergen en el jefe.

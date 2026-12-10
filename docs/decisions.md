@@ -1,5 +1,16 @@
 # Registro de decisiones
 
+## 2026-12-10 — Mapas aleatorios, niebla y eventos balanceados (v0.8.0)
+
+- `createActMap` deja de usar filas fijas: genera 7-10 capas, 1-3 salas por capa, tipos ponderados y conexiones aleatorias.
+- Cada acto garantiza al menos una tienda, un descanso y un evento; toda rama llega al jefe.
+- El rango del enemigo se calcula por profundidad, no por fila.
+- El panel del mapa aplica niebla: se ve lo recorrido, la sala actual, las opciones y una capa de siluetas.
+- Los 8 eventos se reescribieron para eliminar opciones dominadas y se agregaron 6 nuevos de casino.
+- El HUD de combate lee `combat.deck` en vez de `run.deck`, muestra la vida numérica, la armadura y el HP del jefe.
+- Al terminar un combate, la mesa queda montada y bloqueada durante la animación de derrota; el modal de victoria aparece después.
+- `ENGINE_VERSION` sube a `0.8.0`; las runs de `0.7.0` quedan archivadas por el filtro del leaderboard.
+
 ## 2026-12-09 — Pivote de póker a blackjack (v0.7.0)
 
 - La capa de decisión del combate deja de ser póker y pasa a ser blackjack: el jugador pide, se planta o dobla contra el dealer.

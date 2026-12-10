@@ -35,8 +35,8 @@ Fase 5 completa. Motor `v0.6.0` con run infinita, jefes de 3 fases, armadura, es
 
 - **El mazo es la vida.** Los ataques enemigos descartan cartas. Si el mazo se vacía, perdés.
 - **Los palos son debilidades.** Cada enemigo tiene un palo débil.
-- **La run no termina.** Cada acto tiene 9 pisos y un jefe procedural; al ganarlo, sube el acto.
-- **El mapa se abre.** Cada acto tiene 9 pisos y 2-3 salas por piso; la ruta se elige.
+- **La run no termina.** Cada acto tiene un mapa aleatorio de 7-10 capas y un jefe procedural; al ganarlo, sube el acto.
+- **El mapa se abre.** Cada acto tiene 7-10 capas y 1-3 salas por capa; la ruta se elige con una capa de niebla por delante.
 - **Las salas cambian las reglas.** El dungeon es una serie de mesas con modificadores.
 - **Los eventos pesan.** Algunas salas ofrecen decisiones con efectos permanentes en el mazo o las fichas.
 

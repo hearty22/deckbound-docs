@@ -44,7 +44,7 @@ replayRun(log): RunScore
 
 TypeScript puro, sin DOM ni APIs de Node. Devuelve eventos para la UI.
 
-El mapa es un grafo de 9 filas. `RunState` guarda `rooms`, `roomIndex`, `pendingChoice`, `visitedRoomIds`, `clearedRoomIds` y `currentEvent`. `createActMap(seed)` genera el layout, los tipos, los enemigos por rango y los eventos.
+El mapa es un grafo aleatorio de 7-10 capas. `RunState` guarda `rooms`, `roomIndex`, `pendingChoice`, `visitedRoomIds`, `clearedRoomIds` y `currentEvent`. `createActMap(seed)` genera el layout, los tipos, los enemigos por rango y los eventos.
 
 ## Run log
 
